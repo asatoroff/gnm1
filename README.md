@@ -1,23 +1,27 @@
-# GNM Navigator
+# PSY2.0 Student
 
-GNM Navigator — Android-ориентированная офлайн-образовательная платформа для последовательного изучения истории, терминологии и утверждений концепции Германской новой медицины (ГНМ), с обязательным критическим сопоставлением с современной научной и медицинской литературой.
+PSY2.0 Student — Android-first офлайн-платформа для обучающегося психолога. Включает учебную программу, справочную библиотеку, тестирование, практикум, симулятор беседы, дневник профессионального развития, карту компетенций и подготовку к супервизии.
 
-## Product boundaries
+## Product scope
 
-- Приложение является образовательным справочником, а не медицинским сервисом.
-- ГНМ не представляется как научно подтверждённая система диагностики или лечения.
-- Утверждения концепции отделяются от современных медицинских знаний.
-- Медицинские утверждения сопровождаются источниками и редакционной оценкой доказательности.
-- Приложение не ставит диагнозы, не назначает лечение и не рекомендует отказываться от медицинской помощи.
-- Первая версия ориентирована на Android и локальную работу без обязательной регистрации.
+- Структурированное обучение основам психологического консультирования, психофизиологии, современного гипноза и телесно-ориентированных подходов.
+- Отдельный учебный обзор публично описанной структуры PSY2.0. Приложение не копирует закрытые курсы, авторские протоколы или защищённые материалы.
+- Практические упражнения на вымышленных учебных ситуациях.
+- Локальное хранение заметок, прогресса, результатов и резервных копий.
+- Офлайн-справочник и учебный наставник на основе встроенных методических подсказок.
+- Никакой обязательной регистрации или облачного хранения персональных данных.
+
+## Safety and professional boundaries
+
+Приложение не является медицинским или психотерапевтическим сервисом, не ставит диагнозы и не назначает лечение. Психосоматические модели и авторские концепции маркируются как модели/подходы, а не как доказанные медицинские причинные механизмы. Не допускается выводить причину заболевания из эмоций, событий или симптомов. Не рекомендуется отменять или откладывать медицинскую помощь. Учебные кейсы должны быть вымышленными или должным образом обезличенными.
+
+AI-наставник и виртуальный клиент пока реализованы как локальные учебные сценарии и правила, а не как подключённая генеративная модель.
 
 ## Technology
 
-Flutter / Dart, Material 3, Riverpod, go_router, Drift / SQLite, JSON and Markdown learning content, GitHub Actions.
+Flutter / Dart, Material 3, Riverpod, go_router, SQLite, bundled JSON content, GitHub Actions.
 
 ## Development
-
-The pinned toolchain is managed by mise.
 
     mise install
     mise run setup
@@ -27,12 +31,6 @@ The pinned toolchain is managed by mise.
     mise run check
     mise run build:apk
 
-Pull requests target develop. The main branch remains release-only.
+## Content provenance
 
-## Documentation
-
-See docs/vision.md, docs/architecture.md, docs/domain-model.md, docs/data-model.md, docs/tech-stack.md, docs/content-policy.md, and docs/roadmap.md.
-
-## Medical and editorial safety
-
-Content describing GNM is presented as a description of a historical/alternative conceptual system, not as established biological fact. Each health-related claim must be assessed separately, dated, and linked to reliable sources. Material involving cancer, infections, autism, eating disorders, self-harm, or acute symptoms requires additional editorial and safety review.
+Публичная структура PSY2.0 используется как ориентир для навигации и учебных тем. Материалы и протоколы образовательного центра не воспроизводятся без разрешения. См. официальный каталог: https://psy20.education/catalog
