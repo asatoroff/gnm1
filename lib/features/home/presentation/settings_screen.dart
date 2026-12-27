@@ -24,7 +24,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final index = prefs.getInt('appearance.themeMode') ?? ThemeMode.system.index;
     if (!mounted) return;
     ref.read(themeModeProvider.notifier).state = ThemeMode.values[
-      index.clamp(0, ThemeMode.values.length - 1)
+      index.clamp(0, ThemeMode.values.length - 1).toInt()
     ];
     setState(() => _loading = false);
   }
