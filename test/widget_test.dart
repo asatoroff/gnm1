@@ -16,6 +16,24 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Обучение').last);
     await tester.pumpAndSettle();
-    expect(find.text('Последовательная программа с модулями, уроками и проверкой усвоения материала.'), findsOneWidget);
+    expect(find.text('Последовательная программа: курсы, уроки и проверка усвоения материала.'), findsOneWidget);
+  });
+
+  testWidgets('saved items route opens from the home toolbar', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: GnmNavigatorApp()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Сохранённое'));
+    await tester.pumpAndSettle();
+    expect(find.text('Сохранённое'), findsOneWidget);
+    expect(find.text('Пока ничего не сохранено'), findsOneWidget);
+  });
+
+  testWidgets('settings route opens from the home toolbar', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: GnmNavigatorApp()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Настройки'));
+    await tester.pumpAndSettle();
+    expect(find.text('Внешний вид'), findsOneWidget);
+    expect(find.text('О приложении'), findsOneWidget);
   });
 }
