@@ -1,5 +1,5 @@
 name: gnm_navigator
-description: "GNM Navigator: офлайн-образовательная платформа для критического изучения концепции ГНМ."
+description: "PSY2.0 Student: офлайн-платформа обучения и профессионального развития студента-психолога."
 publish_to: "none"
 version: 2.0.0+1
 environment:
