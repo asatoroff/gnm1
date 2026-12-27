@@ -15,7 +15,10 @@ Widget _testApp() => ProviderScope(
 
 Future<void> _openApp(WidgetTester tester) async {
   await tester.pumpWidget(_testApp());
-  await tester.pumpAndSettle();
+  // The app intentionally contains indeterminate loading indicators while async providers resolve.
+  // pumpAndSettle would wait forever for those animations, so advance the frame clock directly.
+  await tester.pump(const Duration(seconds: 1));
+  await tester.pump(const Duration(seconds: 1));
 }
 
 void main() {
@@ -31,7 +34,8 @@ void main() {
   testWidgets('primary navigation opens the learning section', (tester) async {
     await _openApp(tester);
     await tester.tap(find.text('Обучение').last);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 300));
     expect(
       find.text('Последовательная программа: курсы, уроки и проверка усвоения материала.'),
       findsOneWidget,
@@ -56,7 +60,8 @@ void main() {
     // ListView lazily builds off-screen children; scroll until this tile exists.
     await tester.scrollUntilVisible(sourcesLink, 300);
     await tester.tap(sourcesLink);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Научные источники'), findsOneWidget);
     expect(
       find.text('Cochrane Handbook for Systematic Reviews of Interventions'),
@@ -67,7 +72,8 @@ void main() {
   testWidgets('settings route opens from the home toolbar', (tester) async {
     await _openApp(tester);
     await tester.tap(find.byTooltip('Настройки'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Внешний вид'), findsOneWidget);
     expect(find.text('О приложении'), findsOneWidget);
   });
