@@ -19,6 +19,11 @@ class HomeScreen extends StatelessWidget {
             icon: const Icon(Icons.search),
           ),
           IconButton(
+            tooltip: 'Сохранённое',
+            onPressed: () => context.push('/saved'),
+            icon: const Icon(Icons.bookmarks_outlined),
+          ),
+          IconButton(
             tooltip: 'Настройки',
             onPressed: () => context.go('/progress'),
             icon: const Icon(Icons.settings_outlined),
@@ -70,6 +75,8 @@ class HomeScreen extends StatelessWidget {
             subtitle: 'Статьи, термины и источники', onTap: () => context.go('/library')),
           _HomeLink(icon: Icons.assignment_outlined, title: 'Практикум',
             subtitle: 'Учебные упражнения и заметки', onTap: () => context.go('/practice')),
+          _HomeLink(icon: Icons.bookmarks_outlined, title: 'Сохранённое',
+            subtitle: 'Избранное и личные заметки', onTap: () => context.push('/saved')),
           _HomeLink(icon: Icons.insights_outlined, title: 'Мой прогресс',
             subtitle: 'Результаты и история обучения', onTap: () => context.go('/progress')),
           const SizedBox(height: 20),
