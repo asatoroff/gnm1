@@ -24,6 +24,17 @@ void main() {
       }
     });
 
+    test('loads curated evidence references with valid web links', () async {
+      final sources = await ContentRepository().loadSources();
+      expect(sources, isNotEmpty);
+      expect(sources.map((source) => source.id).toSet().length, sources.length);
+      for (final source in sources) {
+        expect(source.title, isNotEmpty);
+        expect(source.organization, isNotEmpty);
+        expect(Uri.tryParse(source.url)?.hasScheme, isTrue);
+      }
+    });
+
     test('loads searchable library entries with unique identifiers', () async {
       final entries = await ContentRepository().loadLibrary();
       expect(entries, isNotEmpty);
