@@ -90,7 +90,9 @@ class AppShell extends StatelessWidget {
               NavigationRail(
                 selectedIndex: navigationShell.currentIndex,
                 onDestinationSelected: _goTo,
-                labelType: NavigationRailLabelType.all,
+                labelType: constraints.maxWidth >= 1100
+                    ? NavigationRailLabelType.none
+                    : NavigationRailLabelType.all,
                 extended: constraints.maxWidth >= 1100,
                 minExtendedWidth: 216,
                 groupAlignment: -0.72,
