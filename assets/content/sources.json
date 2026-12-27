@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cochrane_handbook",
+    "title": "Cochrane Handbook for Systematic Reviews of Interventions",
+    "organization": "Cochrane",
+    "category": "Систематические обзоры",
+    "description": "Методические рекомендации по планированию, проведению и оценке систематических обзоров вмешательств.",
+    "url": "https://training.cochrane.org/handbook",
+    "language": "Английский"
+  },
+  {
+    "id": "consort",
+    "title": "CONSORT",
+    "organization": "CONSORT Group",
+    "category": "Клинические исследования",
+    "description": "Рекомендации по прозрачной отчётности о рандомизированных контролируемых исследованиях.",
+    "url": "https://www.consort-spirit.org/",
+    "language": "Английский"
+  },
+  {
+    "id": "prisma",
+    "title": "PRISMA 2020",
+    "organization": "PRISMA",
+    "category": "Систематические обзоры",
+    "description": "Рекомендации по отчётности о систематических обзорах и метаанализах.",
+    "url": "https://www.prisma-statement.org/",
+    "language": "Английский"
+  },
+  {
+    "id": "equator",
+    "title": "EQUATOR Network",
+    "organization": "EQUATOR Network",
+    "category": "Качество публикаций",
+    "description": "Каталог международных рекомендаций по качеству и прозрачности публикации медицинских исследований.",
+    "url": "https://www.equator-network.org/",
+    "language": "Английский"
+  },
+  {
+    "id": "nccih_science",
+    "title": "Know the Science",
+    "organization": "National Center for Complementary and Integrative Health",
+    "category": "Критическая оценка",
+    "description": "Материалы о том, как оценивать медицинские исследования, заявления об эффективности и источники информации.",
+    "url": "https://www.nccih.nih.gov/health/know-science",
+    "language": "Английский"
+  },
+  {
+    "id": "who_health_literacy",
+    "title": "Health literacy",
+    "organization": "World Health Organization",
+    "category": "Медицинская грамотность",
+    "description": "Материалы ВОЗ о медицинской грамотности и способности находить, понимать и использовать информацию о здоровье.",
+    "url": "https://www.who.int/health-topics/health-literacy",
+    "language": "Английский"
+  }
+]
