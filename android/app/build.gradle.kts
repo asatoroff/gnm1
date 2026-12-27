@@ -11,6 +11,13 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    buildTypes {
+        getByName("release") {
+            // Temporary signing for installable test builds. Replace with a private release keystore before publishing.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
     defaultConfig {
         applicationId = "ru.asatoroff.gnmnavigator"
         minSdk = flutter.minSdkVersion
