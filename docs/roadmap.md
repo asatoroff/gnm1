@@ -2,63 +2,39 @@
 
 Product boundary: GNM Navigator is an educational and critical-reference app, not a medical diagnostic or treatment tool.
 
-## Version 2.0
+## Version 2.0 implementation
 
-### M2.0 — Foundation
-- Rename package and Android application identity.
-- Establish feature-driven Flutter structure.
-- Add Riverpod and go_router.
-- Establish Material 3 light/dark themes.
-- Replace template widget test.
-- Publish product, architecture, data, and editorial documentation.
+### Delivered foundation
+- Flutter application identity and Android package identity.
+- Feature-oriented structure, Riverpod and go_router.
+- Material 3 light/dark/system appearance settings.
+- Five primary navigation sections plus search, saved items, sources and settings.
 
-Exit criteria: app starts, five primary navigation destinations work, and CI validates the baseline.
+### Delivered offline learning
+- Three courses and thirteen lessons in bundled JSON.
+- Course catalogue, course detail and lesson reading screens.
+- Local lesson completion and course progress.
+- Knowledge checks with explanations and saved quiz attempts.
 
-### M2.1 — Local data foundation
-- Implement Drift database and schema migrations.
-- Add content manifest loader and validation.
-- Add repositories for courses, progress, bookmarks, and notes.
-- Add restart/recovery and migration tests.
+### Delivered reference and practice tools
+- Searchable glossary/reference library.
+- Global search across lessons, library entries and external sources.
+- Curated evidence-methodology reference catalogue.
+- Learning exercises with locally saved responses.
 
-Exit criteria: local learner data survives app restart and content loads offline.
+### Delivered learner data
+- Local SQLite persistence for progress, bookmarks, notes and quiz attempts.
+- Saved-items screen with bookmark removal and note edit/delete.
+- Versioned JSON backup export and restore.
+- Automated content, database and widget tests.
 
-### M2.2 — Learning experience
-- Implement course, module, and lesson screens.
-- Implement lesson progress and knowledge checks.
-- Persist test attempts and explanations.
-- Add course resume and progress dashboard.
-
-Exit criteria: introductory course can be completed offline with durable progress.
-
-### M2.3 — Reference library
-- Implement glossary, articles, sources, tags, and cross-links.
-- Add full-text search.
-- Add claim-level evidence labels and editorial metadata.
-
-Exit criteria: search covers all published local content and health claims have traceable review metadata.
-
-### M2.4 — Content release
-- Inventory and rewrite legacy materials.
-- Publish reviewed introductory curriculum.
-- Review high-risk health topics.
-- Add attributed diagrams with accessible alternatives.
-
-Exit criteria: all shipped materials pass editorial and safety review.
-
-### M2.5 — Release readiness
-- Backup and restore.
-- Accessibility review.
-- Offline, performance, and data migration tests.
-- Signed Android release build and release documentation.
-
-## Priorities
-
-Must: offline learning, durable progress, course content, searchable library, evidence labels, safe content boundaries.
-
-Should: bookmarks, notes, test history, export/import, accessibility refinements.
-
-Could: cloud sync, accounts, instructor tools, multi-language support.
+## Remaining release work
+- Inventory and selectively rewrite the complete legacy case and reference library; the current course set is a curated educational replacement, not a full legacy content migration.
+- Add claim-level citations and editorial evidence-status metadata to every health-related assertion.
+- Expand lesson and quiz coverage after editorial review.
+- Conduct accessibility and real-device layout testing.
+- Verify CI and Android release build, then configure production signing outside the repository.
+- Review sensitive content with qualified subject-matter professionals before public release.
 
 ## Explicit non-goals
-
-Medical diagnosis or treatment recommendation; symptom-to-conflict inference; mandatory account or cloud backend; iOS, web, and desktop builds in the first release.
+Medical diagnosis or treatment recommendation; symptom-to-conflict inference; mandatory account or cloud backend; automatic medical interpretation of user-entered symptoms.
