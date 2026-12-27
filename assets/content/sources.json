@@ -79,5 +79,41 @@
     "description": "Материалы ВОЗ о медицинской грамотности и способности находить, понимать и использовать информацию о здоровье.",
     "url": "https://www.who.int/health-topics/health-literacy",
     "language": "Английский"
+  },
+  {
+    "id": "gnm_dkg_position",
+    "title": "Позиция Немецкого онкологического общества по ГНМ",
+    "organization": "Deutsche Krebsgesellschaft",
+    "category": "Научная позиция и безопасность",
+    "description": "Позиция профильного онкологического общества: базовая гипотеза ГНМ не имеет научного или эмпирического обоснования; отказ от надлежащего лечения создаёт опасность.",
+    "url": "https://www.krebsgesellschaft.de/media/positionen/alle-wissenschaftlichen-stellungnahmen/neue-germanische-medizin-2",
+    "language": "Немецкий"
+  },
+  {
+    "id": "gnm_br24_factcheck",
+    "title": "Faktenfuchs: Germanische Neue Medizin — eine gefährliche Idee",
+    "organization": "BR24",
+    "category": "История и фактчекинг",
+    "description": "История ГНМ, разбор основных утверждений, комментарии специалистов и риски отказа от доказательной помощи.",
+    "url": "https://www.br.de/nachrichten/deutschland-welt/faktenfuchs-germanische-neue-medizin-eine-gefaehrliche-idee,TwS45Fe",
+    "language": "Немецкий"
+  },
+  {
+    "id": "nci_stress_cancer",
+    "title": "Stress and Cancer",
+    "organization": "National Cancer Institute",
+    "category": "Психосоматика и онкология",
+    "description": "Обзор данных о стрессовой реакции, возможных связях со здоровьем и ограничениях доказательств причинной связи стресса с раком.",
+    "url": "https://www.cancer.gov/about-cancer/coping/feelings/stress-fact-sheet",
+    "language": "Английский"
+  },
+  {
+    "id": "stress_cancer_review_2025",
+    "title": "The relationship between psychological stress and cancer incidence: a systematic review and meta-analysis",
+    "organization": "PubMed",
+    "category": "Систематический обзор",
+    "description": "Систематический обзор и метаанализ: не обнаружено последовательных доказательств связи психологического стресса с частотой возникновения рака; определённость доказательств оценена как очень низкая.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41332309/",
+    "language": "Английский"
   }
 ]
