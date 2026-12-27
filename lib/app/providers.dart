@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gnm_navigator/data/app_database.dart';
 import 'package:gnm_navigator/data/content_repository.dart';
@@ -33,3 +34,6 @@ final notesProvider = FutureProvider<List<Map<String, Object?>>>(
 final quizAttemptsProvider = FutureProvider<List<Map<String, Object?>>>(
   (ref) async => (await ref.watch(appDatabaseProvider.future)).quizAttempts(),
 );
+
+/// User-selected application appearance.
+final themeModeProvider = StateProvider<ThemeMode>((ref) => ThemeMode.system);
