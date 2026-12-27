@@ -1,47 +1,35 @@
 # Data model
 
 ## Boundaries
+Bundled educational content is immutable JSON shipped with the application. Learner-owned data is stored locally in SQLite. Content identifiers are stable string IDs and are never derived from display names.
 
-Bundled educational content is immutable and versioned with the application. Learner-owned data is stored locally in SQLite. Content identifiers are stable string IDs and are never derived from display names.
+## Bundled content entities
+Course: id, title, description, level, lessons.
 
-Learning records use CRUD semantics. Test attempts are retained as separate history records.
+Lesson: id, title, summary, body, readingMinutes, optional quiz.
 
-## Entities
+QuizQuestion: question, options, correctIndex, explanation.
 
-Course: id, title, description, level, contentVersion, status.
+LibraryEntry: id, title, category, body, sourceNote.
 
-Module: id, courseId, title, sortOrder.
+ReferenceSource: id, title, organization, category, description, url, language.
 
-Lesson: id, moduleId, title, contentPath, estimatedMinutes, sortOrder, editorialStatus.
+## Learner-owned SQLite records
+lesson_progress: lesson_id, completed_at.
 
-Article: id, title, category, contentPath, tags, updatedAt, editorialStatus.
+bookmarks: content_id, created_at.
 
-Claim: id, statement, claimType, evidenceStatus, reviewedAt, sourceIds.
+notes: id, content_id, body, updated_at.
 
-Source: id, title, authors, publication, publicationDate, doiOrUrl, sourceType.
-
-LessonProgress: lessonId, status, lastPosition, completedAt, updatedAt.
-
-TestAttempt: id, testId, startedAt, completedAt, score, totalQuestions.
-
-TestResponse: attemptId, questionId, selectedAnswerIds, isCorrect, explanationViewed.
-
-Bookmark: id, targetType, targetId, createdAt.
-
-Note: id, targetType, targetId, body, createdAt, updatedAt.
-
-AppSetting: key, value, updatedAt.
+quiz_attempts: id, quiz_id, score, total, completed_at.
 
 ## Relationships
+A course contains lessons. A lesson can have an optional set of quiz questions. Learner records refer to stable lesson or library-entry identifiers. Notes may also refer to exercise identifiers. Quiz attempts are retained as history records.
 
-Course has many Modules; Module has many Lessons; Lesson has zero or one current progress record. TestAttempt has many TestResponses. A Claim can cite multiple Sources and a Source can support or challenge multiple Claims. Articles, lessons, and glossary terms can have bookmarks and notes.
-
-## Integrity and migrations
-
-- Enable SQLite foreign-key enforcement.
-- Persist related updates transactionally.
-- Store timestamps in UTC.
-- Use explicit schema versions and tested migrations.
-- Export user data in a versioned backup format.
+## Integrity and backup
+- Enable SQLite foreign-key enforcement for future relational constraints.
+- Persist backup restoration transactionally.
+- Store timestamps as ISO 8601 strings.
+- Export user data in a versioned JSON backup format.
 - Validate a backup before replacing existing data.
-- Bundled content updates must not erase notes, bookmarks, or progress.
+- Bundled content updates must not erase notes, bookmarks or progress.
