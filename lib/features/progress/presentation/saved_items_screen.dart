@@ -43,8 +43,7 @@ class _SavedItemsScreenState extends ConsumerState<SavedItemsScreen>
           bookmarks.when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (error, stack) => Center(child: Text('Ошибка загрузки: $error')),
-            data: (rawIds) {
-              final ids = rawIds as Set<String>;
+            data: (ids) {
               if (ids.isEmpty) return const _EmptyState(
                 icon: Icons.bookmark_border,
                 title: 'Пока ничего не сохранено',
@@ -114,8 +113,7 @@ class _SavedItemsScreenState extends ConsumerState<SavedItemsScreen>
           notes.when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (error, stack) => Center(child: Text('Ошибка загрузки: $error')),
-            data: (rawItems) {
-              final items = rawItems as List<Map<String, Object?>>;
+            data: (items) {
               if (items.isEmpty) return const _EmptyState(
                 icon: Icons.note_alt_outlined,
                 title: 'Заметок пока нет',
