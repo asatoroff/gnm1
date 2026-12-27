@@ -15,8 +15,8 @@ Widget _testApp() => ProviderScope(
 
 Future<void> _openApp(WidgetTester tester) async {
   // Exercise the phone layout, where primary navigation is a bottom bar.
-  await tester.view.setPhysicalSize(const Size(390, 844));
-  await tester.view.setDevicePixelRatio(1);
+  tester.view.physicalSize = const Size(390, 844);
+  tester.view.devicePixelRatio = 1;
   await tester.pumpWidget(_testApp());
   // Indeterminate progress indicators never settle, so advance frames directly.
   await tester.pump(const Duration(seconds: 1));
