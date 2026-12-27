@@ -1,10 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gnm_navigator/app/app.dart';
+import 'package:gnm_navigator/app/providers.dart';
+import 'package:gnm_navigator/data/app_database.dart';
+
+Widget _testApp() => ProviderScope(
+  overrides: [appDatabaseProvider.overrideWith((ref) async => AppDatabase.inMemory())],
+  child: const GnmNavigatorApp(),
+);
 
 void main() {
   testWidgets('application starts on the GNM Navigator home screen', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: GnmNavigatorApp()));
+    await tester.pumpWidget(const _testApp());
     await tester.pumpAndSettle();
     expect(find.text('GNM Navigator'), findsOneWidget);
     expect(find.text('Обучение без догадок'), findsOneWidget);
