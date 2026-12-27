@@ -15,6 +15,10 @@ final coursesProvider = FutureProvider<List<Course>>(
   (ref) => ref.watch(contentRepositoryProvider).loadCourses(),
 );
 
+final sourcesProvider = FutureProvider<List<ReferenceSource>>(
+  (ref) => ref.watch(contentRepositoryProvider).loadSources(),
+);
+
 final libraryEntriesProvider = FutureProvider<List<LibraryEntry>>(
   (ref) => ref.watch(contentRepositoryProvider).loadLibrary(),
 );
