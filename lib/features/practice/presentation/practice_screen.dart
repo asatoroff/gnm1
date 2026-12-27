@@ -10,7 +10,7 @@ class PracticeScreen extends ConsumerWidget {
     length: 6,
     child: SectionScaffold(
       title: 'Практика и развитие',
-      description: 'Учебный кабинет: кейсы, тренировка беседы, дневник, навыки, супервизия и наставник.',
+      description: 'Учебный кабинет: кейсы, тренировка беседы, дневник, навыки, супервизия и методические памятки.',
       icon: Icons.psychology_outlined,
       children: [
         const Card(child: Padding(padding: EdgeInsets.all(12), child: Text('Все упражнения учебные. Не вносите персональные данные реальных клиентов. Приложение не выполняет диагностику и не заменяет супервизию или медицинскую помощь.'))),
