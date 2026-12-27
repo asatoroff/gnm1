@@ -55,8 +55,8 @@ class _SavedItemsScreenState extends ConsumerState<SavedItemsScreen>
                   lessonMap[lesson.id] = lesson.title;
                 }
               }
-              final entryMap = {
-                for (final entry in library.valueOrNull ?? []) entry.id: entry.title,
+              final entryById = {
+                for (final entry in library.valueOrNull ?? []) entry.id: entry,
               };
               return ListView(
                 padding: const EdgeInsets.all(16),
@@ -65,7 +65,7 @@ class _SavedItemsScreenState extends ConsumerState<SavedItemsScreen>
                     Card(
                       child: ListTile(
                         leading: const Icon(Icons.bookmark),
-                        title: Text(lessonMap[id] ?? entryMap[id] ?? id),
+                        title: Text(lessonMap[id] ?? entryById[id]?.title ?? id),
                         subtitle: Text(lessonMap.containsKey(id) ? 'Урок' : 'Материал библиотеки'),
                         trailing: IconButton(
                           tooltip: 'Убрать из избранного',
@@ -78,7 +78,32 @@ class _SavedItemsScreenState extends ConsumerState<SavedItemsScreen>
                         ),
                         onTap: lessonMap.containsKey(id)
                             ? () => context.push('/lesson/$id')
-                            : null,
+                            : entryById.containsKey(id)
+                                ? () => showDialog<void>(
+                                    context: context,
+                                    builder: (context) => AlertDialog(
+                                      title: Text(entryById[id]!.title),
+                                      content: SingleChildScrollView(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Text(entryById[id]!.body),
+                                            const SizedBox(height: 12),
+                                            Text(entryById[id]!.sourceNote,
+                                              style: Theme.of(context).textTheme.bodySmall),
+                                          ],
+                                        ),
+                                      ),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () => Navigator.pop(context),
+                                          child: const Text('Закрыть'),
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                                : null,
                       ),
                     ),
                 ],
