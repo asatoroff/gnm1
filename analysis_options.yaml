@@ -11,7 +11,7 @@
 # stricter than the stock `flutter_lints` default — see
 # https://pub.dev/packages/very_good_analysis for the full rule list and
 # rationale for each one.
-include: package:very_good_analysis/analysis_options.yaml
+include: package:flutter_lints/flutter.yaml
 
 linter:
   # The lint rules applied to this project can be customized in the section
@@ -25,7 +25,6 @@ linter:
   # `// ignore_for_file: name_of_lint` syntax on the line or in the file
   # producing the lint.
   rules:
-    # public_member_api_docs: false  # Uncomment to stop requiring /// docs on every public API
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
