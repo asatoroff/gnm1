@@ -38,6 +38,15 @@ void main() {
     expect(find.text('Пока ничего не сохранено'), findsOneWidget);
   });
 
+  testWidgets('evidence sources screen opens from home', (tester) async {
+    await tester.pumpWidget(_testApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Научные источники').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Научные источники'), findsOneWidget);
+    expect(find.text('Cochrane Handbook for Systematic Reviews of Interventions'), findsOneWidget);
+  });
+
   testWidgets('settings route opens from the home toolbar', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: GnmNavigatorApp()));
     await tester.pumpAndSettle();
