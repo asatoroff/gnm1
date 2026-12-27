@@ -48,14 +48,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           if (_loading)
             const LinearProgressIndicator()
           else
-            SegmentedButton<ThemeMode>(
-              segments: const [
-                ButtonSegment(value: ThemeMode.system, icon: Icon(Icons.settings_suggest), label: Text('Системная')),
-                ButtonSegment(value: ThemeMode.light, icon: Icon(Icons.light_mode_outlined), label: Text('Светлая')),
-                ButtonSegment(value: ThemeMode.dark, icon: Icon(Icons.dark_mode_outlined), label: Text('Тёмная')),
+            DropdownButtonFormField<ThemeMode>(
+              initialValue: selected,
+              decoration: const InputDecoration(
+                labelText: 'Тема оформления',
+                border: OutlineInputBorder(),
+              ),
+              items: const [
+                DropdownMenuItem(value: ThemeMode.system, child: Text('Как в системе')),
+                DropdownMenuItem(value: ThemeMode.light, child: Text('Светлая')),
+                DropdownMenuItem(value: ThemeMode.dark, child: Text('Тёмная')),
               ],
-              selected: {selected},
-              onSelectionChanged: (values) => _setTheme(values.first),
+              onChanged: (value) {
+                if (value != null) _setTheme(value);
+              },
             ),
           const SizedBox(height: 24),
           Text('О приложении', style: Theme.of(context).textTheme.titleLarge),
