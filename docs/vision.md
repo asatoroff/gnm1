@@ -1,44 +1,30 @@
-# Product vision
+# Product roadmap
 
-## Executive summary
+Product: PSY2.0 Student — Android-first offline educational workspace for psychology learners.
 
-GNM Navigator is an Android-first, offline educational platform for studying the history, vocabulary, and internal claims of German New Medicine (GNM), alongside critical examination of those claims against contemporary scientific and medical sources. It is designed for learners who need structured courses, a searchable reference library, knowledge checks, and durable local learning progress.
+## Delivered platform foundation
+- Flutter / Riverpod / go_router architecture and Material 3 themes.
+- Offline courses, lessons, glossary, sources, search and quizzes.
+- SQLite persistence for progress, bookmarks, notes and attempts.
+- JSON backup and restore.
+- Home and app identity rebranded to PSY2.0 Student.
 
-## Product positioning
+## Student workspace
+- Structured practice case worksheet: facts, hypotheses, unknowns and neutral questions.
+- Offline roleplay scenario for basic counselling conversation practice.
+- Learning and reflection journal.
+- Self-assessment competency map.
+- Supervision preparation worksheet and feedback notes.
+- Rule-based offline study mentor with explicit limitations.
+- All learner-created records stored locally through the notes database.
 
-GNM Navigator is a structured learning environment for understanding the GNM concept and critically evaluating its claims.
+## Next release work
+- Replace the legacy GNM course content with PSY2.0-oriented educational modules and terminology.
+- Add source provenance and editorial status to every model-specific claim.
+- Expand case library and roleplay branches after review by qualified educators.
+- Add an optional hosted AI mentor only with explicit consent, privacy controls and a secure backend.
+- Add speech roleplay, accessibility review and real-device testing.
+- Verify CI and Android APK release build; configure production signing outside the repository.
 
-The product is not a diagnostic or treatment application, a substitute for physicians or mental-health professionals, an endorsement of GNM as an evidence-based medical system, a tool that infers disease causes from symptoms or personal conflicts, or a clinical decision-support system.
-
-## Target users
-
-Primary users are Russian-speaking adults who want a structured, source-aware educational resource about GNM as a historical/alternative conceptual system and its relationship to established medical knowledge. Secondary users include educators, researchers, and critical readers who need a consistent glossary, references, and teaching scenarios.
-
-The first release is not optimized for clinical practitioners seeking treatment protocols or users expecting diagnosis or medical care.
-
-## Product philosophy
-
-Core learning workflows work without an account or network connection. Courses, reference content, bookmarks, notes, settings, and progress are stored locally. No analytics, advertising, or third-party tracking is enabled by default.
-
-## Design principles
-
-- Separate claims from evidence: GNM-specific statements are identified as claims of the concept.
-- Source before certainty: health-related claims require traceable sources and editorial assessment.
-- Offline by default: core content and learner data remain available without internet.
-- Progress belongs to the learner: meaningful activity is saved locally and can be exported.
-- Accessible learning: text scaling, screen-reader semantics, contrast, and clear navigation are baseline requirements.
-
-## Risks and mitigations
-
-- Medical misinformation: mandatory claim-level review, visible evidence labels, and clear product boundaries.
-- Content drift: versioned content manifests and editorial review dates.
-- Offline data loss: transactional persistence, tested backups, and migrations.
-- Scope growth: milestone-based roadmap and explicit non-goals.
-
-## Success metrics
-
-- The introductory course can be completed entirely offline.
-- Progress survives process termination and app restart.
-- Every published health-related claim has a source and editorial status.
-- Search returns relevant lessons, glossary entries, and articles.
-- No critical navigation, accessibility, or data-loss defects remain at release.
+## Product boundaries
+No diagnosis, treatment recommendations, symptom-to-conflict inference, medical decision support, or advice to stop/delay care. No claim that an author-specific model is scientifically validated merely because it appears in the curriculum. No copying of closed course content or proprietary protocols.
