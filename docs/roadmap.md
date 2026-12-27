@@ -1,72 +1,64 @@
 # Product roadmap
 
-> Template note: this document mirrors the milestone shape used in `.github/milestones.yml` (`M<track>.<step>`, described in `.github/PROJECT_MANAGEMENT.md`). Replace the placeholder milestones below with your project's actual delivery plan, and keep the two in sync as the roadmap evolves.
+Product boundary: GNM Navigator is an educational and critical-reference app, not a medical diagnostic or treatment tool.
 
-The roadmap should protect the product's core boundary stated in [vision](vision.md) — name it here in one sentence so every milestone can be checked against it. Omit dates until early discovery has validated scope, if that fits your delivery style; otherwise state target dates explicitly.
+## Version 2.0
 
-## Version 1 — [name the initial release scope]
+### M2.0 — Foundation
+- Rename package and Android application identity.
+- Establish feature-driven Flutter structure.
+- Add Riverpod and go_router.
+- Establish Material 3 light/dark themes.
+- Replace template widget test.
+- Publish product, architecture, data, and editorial documentation.
 
-### M1.0 — [Discovery/prototype]
+Exit criteria: app starts, five primary navigation destinations work, and CI validates the baseline.
 
-- [Milestone goals.]
+### M2.1 — Local data foundation
+- Implement Drift database and schema migrations.
+- Add content manifest loader and validation.
+- Add repositories for courses, progress, bookmarks, and notes.
+- Add restart/recovery and migration tests.
 
-Exit criteria: [what must be true to consider this milestone done].
+Exit criteria: local learner data survives app restart and content loads offline.
 
-### M1.1 — [Technical foundation]
+### M2.2 — Learning experience
+- Implement course, module, and lesson screens.
+- Implement lesson progress and knowledge checks.
+- Persist test attempts and explanations.
+- Add course resume and progress dashboard.
 
-- Bootstrap the Flutter app for the target platforms with strict Dart analysis.
-- Establish design tokens, error handling, logging, repositories, and CI.
-- [Persistence setup, if decided.]
-- [External-adapter setup, if decided — see [external integration](api.md).]
+Exit criteria: introductory course can be completed offline with durable progress.
 
-Exit criteria: both platforms launch; automated tests run in CI; [additional criteria].
+### M2.3 — Reference library
+- Implement glossary, articles, sources, tags, and cross-links.
+- Add full-text search.
+- Add claim-level evidence labels and editorial metadata.
 
-### M1.2 — [Next milestone]
+Exit criteria: search covers all published local content and health claims have traceable review metadata.
 
-- [Scope.]
+### M2.4 — Content release
+- Inventory and rewrite legacy materials.
+- Publish reviewed introductory curriculum.
+- Review high-risk health topics.
+- Add attributed diagrams with accessible alternatives.
 
-Exit criteria: [criteria].
+Exit criteria: all shipped materials pass editorial and safety review.
 
-### M1.3 — [Next milestone]
+### M2.5 — Release readiness
+- Backup and restore.
+- Accessibility review.
+- Offline, performance, and data migration tests.
+- Signed Android release build and release documentation.
 
-- [Scope.]
+## Priorities
 
-Exit criteria: [criteria].
+Must: offline learning, durable progress, course content, searchable library, evidence labels, safe content boundaries.
 
-### M1.4 — Release readiness
+Should: bookmarks, notes, test history, export/import, accessibility refinements.
 
-- Accessibility and high-contrast/reduced-motion review.
-- Performance, crash recovery, offline, and migration testing.
-- Privacy policy, data-deletion flow, and third-party service inventory.
-- Store assets and beta testing.
-
-### Version 1 feature priorities
-
-**Must:** [non-negotiable scope for a usable first release].
-
-**Should:** [valuable but deferrable without blocking release].
-
-**Could:** [nice-to-have, explicitly not planned for Version 1].
-
-## Version 2 — [name the next major direction]
-
-Describe the next major capability this product is expected to grow into (for example, multi-device sync, accounts, collaboration) at a level of detail appropriate to how validated the idea currently is. Do not commit implementation details this early — name the open questions instead.
-
-## Future ideas
-
-List validated-but-unscheduled ideas here. This section is intentionally unordered and non-committal; promote an item to a numbered milestone only once it has entered the planned delivery sequence, matching the policy in `.github/PROJECT_MANAGEMENT.md`.
+Could: cloud sync, accounts, instructor tools, multi-language support.
 
 ## Explicit non-goals
 
-List what this product deliberately will not do, at least for the foreseeable roadmap — this list is as valuable as the roadmap itself for keeping scope honest during triage.
-
-## First technical spikes
-
-If there is technical risk worth resolving before committing to the M1.1+ plan, name the spike and what it validates:
-
-### Spike: [name]
-
-1. ...
-2. ...
-
-This validates [the specific risk or unknown].
+Medical diagnosis or treatment recommendation; symptom-to-conflict inference; mandatory account or cloud backend; iOS, web, and desktop builds in the first release.
