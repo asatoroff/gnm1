@@ -71,6 +71,8 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 12),
           _HomeLink(icon: Icons.school_outlined, title: 'Обучение',
             subtitle: 'Курсы, модули и контрольные вопросы', onTap: () => context.go('/learning')),
+          _HomeLink(icon: Icons.science_outlined, title: 'Научные источники',
+            subtitle: 'Методики и рекомендации по оценке исследований', onTap: () => context.push('/sources')),
           _HomeLink(icon: Icons.menu_book_outlined, title: 'Библиотека',
             subtitle: 'Статьи, термины и источники', onTap: () => context.go('/library')),
           _HomeLink(icon: Icons.assignment_outlined, title: 'Практикум',
