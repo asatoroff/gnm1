@@ -1,8 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gnm_navigator/app/app.dart';
 import 'package:gnm_navigator/app/providers.dart';
 import 'package:gnm_navigator/data/app_database.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Widget _testApp() => ProviderScope(
   overrides: [appDatabaseProvider.overrideWith((ref) async => AppDatabase.inMemory())],
@@ -10,6 +12,7 @@ Widget _testApp() => ProviderScope(
 );
 
 void main() {
+  SharedPreferences.setMockInitialValues({});
   testWidgets('application starts on the GNM Navigator home screen', (tester) async {
     await tester.pumpWidget(const _testApp());
     await tester.pumpAndSettle();
