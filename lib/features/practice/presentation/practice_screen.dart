@@ -1,24 +1,74 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gnm_navigator/app/providers.dart';
-import 'package:gnm_navigator/shared/presentation/section_scaffold.dart';
 
 class PracticeScreen extends ConsumerWidget {
   const PracticeScreen({super.key});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) => DefaultTabController(
     length: 6,
-    child: SectionScaffold(
-      title: 'Практика и развитие',
-      description: 'Учебный кабинет: кейсы, тренировка беседы, дневник, навыки, супервизия и методические памятки.',
-      icon: Icons.psychology_outlined,
-      children: [
-        const Card(child: Padding(padding: EdgeInsets.all(12), child: Text('Все упражнения учебные. Не вносите персональные данные реальных клиентов. Приложение не выполняет диагностику и не заменяет супервизию или медицинскую помощь.'))),
-        const TabBar(isScrollable: true, tabs: [Tab(text: 'Кейсы'), Tab(text: 'Симулятор'), Tab(text: 'Дневник'), Tab(text: 'Навыки'), Tab(text: 'Супервизия'), Tab(text: 'Памятки')]),
-        SizedBox(height: 700, child: TabBarView(children: [
-          _CaseLab(ref: ref), _Roleplay(ref: ref), _Journal(ref: ref), _Skills(ref: ref), _Supervision(ref: ref), const _StudyGuide(),
-        ])),
-      ],
+    child: Scaffold(
+      appBar: AppBar(title: const Text('Практика и развитие')),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.psychology_outlined, color: Theme.of(context).colorScheme.primary, size: 28),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Учебный кабинет', style: TextStyle(fontWeight: FontWeight.w700)),
+                            SizedBox(height: 4),
+                            Text('Кейсы, тренировка беседы, дневник, навыки, супервизия и методические памятки.'),
+                            SizedBox(height: 8),
+                            Text(
+                              'Все упражнения учебные. Не вносите персональные данные реальных клиентов. '
+                              'Приложение не выполняет диагностику и не заменяет супервизию или медицинскую помощь.',
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const TabBar(
+              isScrollable: true,
+              tabs: [
+                Tab(icon: Icon(Icons.work_outline), text: 'Кейсы'),
+                Tab(icon: Icon(Icons.forum_outlined), text: 'Симулятор'),
+                Tab(icon: Icon(Icons.edit_note), text: 'Дневник'),
+                Tab(icon: Icon(Icons.stars_outlined), text: 'Навыки'),
+                Tab(icon: Icon(Icons.groups_outlined), text: 'Супервизия'),
+                Tab(icon: Icon(Icons.menu_book_outlined), text: 'Памятки'),
+              ],
+            ),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  _CaseLab(ref: ref),
+                  _Roleplay(ref: ref),
+                  _Journal(ref: ref),
+                  _Skills(ref: ref),
+                  _Supervision(ref: ref),
+                  const _StudyGuide(),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     ),
   );
 }
