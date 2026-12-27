@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gnm_navigator/app/providers.dart';
 import 'package:gnm_navigator/shared/presentation/section_scaffold.dart';
@@ -41,6 +42,31 @@ class ProgressScreen extends ConsumerWidget {
         _CountCard(title: 'Сохранено заметок', count: notes.valueOrNull?.length ?? 0, icon: Icons.notes),
         _CountCard(title: 'В избранном', count: bookmarks.valueOrNull?.length ?? 0, icon: Icons.bookmarks_outlined),
         const SizedBox(height: 16),
+        Text('Резервная копия данных', style: Theme.of(context).textTheme.titleLarge),
+        const Text('Экспорт и импорт прогресса, заметок, избранного и результатов тестов.'),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            OutlinedButton.icon(
+              onPressed: () async {
+                final db = await ref.read(appDatabaseProvider.future);
+                await Clipboard.setData(ClipboardData(text: db.exportJson()));
+                if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Резервная копия скопирована. Сохраните JSON в файл.')),
+                );
+              },
+              icon: const Icon(Icons.copy),
+              label: const Text('Экспортировать'),
+            ),
+            FilledButton.tonalIcon(
+              onPressed: () => _importBackup(context, ref),
+              icon: const Icon(Icons.restore),
+              label: const Text('Импортировать'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
         Text('Последние результаты', style: Theme.of(context).textTheme.titleLarge),
         if (attempts.valueOrNull?.isEmpty ?? true)
           const ListTile(title: Text('Пока нет завершённых тестов'))
@@ -63,6 +89,50 @@ class ProgressScreen extends ConsumerWidget {
               subtitle: Text(note['content_id'] as String),
             ),
       ],
+    );
+  }
+}
+
+Future<void> _importBackup(BuildContext context, WidgetRef ref) async {
+  final controller = TextEditingController();
+  final source = await showDialog<String>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Импорт резервной копии'),
+      content: SizedBox(
+        width: 520,
+        child: TextField(
+          controller: controller,
+          minLines: 5,
+          maxLines: 12,
+          decoration: const InputDecoration(
+            hintText: 'Вставьте JSON из ранее экспортированной копии',
+            border: OutlineInputBorder(),
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Отмена')),
+        FilledButton(onPressed: () => Navigator.pop(context, controller.text), child: const Text('Восстановить')),
+      ],
+    ),
+  );
+  controller.dispose();
+  if (source == null || source.trim().isEmpty) return;
+  try {
+    final db = await ref.read(appDatabaseProvider.future);
+    await db.importJson(source);
+    ref
+      ..invalidate(completedLessonsProvider)
+      ..invalidate(bookmarksProvider)
+      ..invalidate(notesProvider)
+      ..invalidate(quizAttemptsProvider);
+    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Данные восстановлены')),
+    );
+  } catch (error) {
+    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Не удалось импортировать копию: $error')),
     );
   }
 }
