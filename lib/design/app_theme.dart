@@ -58,7 +58,7 @@ abstract final class AppTheme {
           letterSpacing: -0.2,
         ),
         titleMedium: base.textTheme.titleMedium?.copyWith(
-          fontWeight: FontWeight.w650,
+          fontWeight: FontWeight.w600,
         ),
         bodyLarge: base.textTheme.bodyLarge?.copyWith(height: 1.45),
         bodyMedium: base.textTheme.bodyMedium?.copyWith(height: 1.4),
@@ -94,7 +94,7 @@ abstract final class AppTheme {
         style: FilledButton.styleFrom(
           minimumSize: const Size(48, 48),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          textStyle: const TextStyle(fontWeight: FontWeight.w650),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
