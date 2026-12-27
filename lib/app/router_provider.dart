@@ -9,6 +9,7 @@ import 'package:gnm_navigator/features/library/presentation/search_screen.dart';
 import 'package:gnm_navigator/features/practice/presentation/practice_screen.dart';
 import 'package:gnm_navigator/features/practice/presentation/quiz_screen.dart';
 import 'package:gnm_navigator/features/progress/presentation/progress_screen.dart';
+import 'package:gnm_navigator/features/progress/presentation/saved_items_screen.dart';
 import 'package:gnm_navigator/shared/presentation/app_shell.dart';
 
 /// Provides the application router and owns its lifecycle.
@@ -38,6 +39,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(path: '/search', builder: (context, state) => const SearchScreen()),
+      GoRoute(path: '/saved', builder: (context, state) => const SavedItemsScreen()),
       GoRoute(
         path: '/course/:courseId',
         builder: (context, state) => CourseScreen(courseId: state.pathParameters['courseId']!),
