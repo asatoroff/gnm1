@@ -69,18 +69,24 @@ class HomeScreen extends ConsumerWidget {
                           (sum, course) => sum + course.lessons.length,
                         );
                         final done = completed.length.clamp(0, total);
-                        final nextCourse = items.cast<dynamic>().firstWhere(
-                          (course) => course.lessons.any(
+                        dynamic nextCourse;
+                        dynamic nextLesson;
+                        for (final course in items) {
+                          final pending = course.lessons.where(
                             (lesson) => !completed.contains(lesson.id),
-                          ),
-                          orElse: () => items.isEmpty ? null : items.first,
-                        );
-                        final nextLesson = nextCourse == null
-                            ? null
-                            : nextCourse.lessons.cast<dynamic>().firstWhere(
-                                (lesson) => !completed.contains(lesson.id),
-                                orElse: () => nextCourse.lessons.first,
-                              );
+                          );
+                          if (pending.isNotEmpty) {
+                            nextCourse = course;
+                            nextLesson = pending.first;
+                            break;
+                          }
+                        }
+                        if (nextCourse == null && items.isNotEmpty) {
+                          nextCourse = items.first;
+                          if (nextCourse.lessons.isNotEmpty) {
+                            nextLesson = nextCourse.lessons.first;
+                          }
+                        }
                         return _ContinueCard(
                           completed: done,
                           total: total,
