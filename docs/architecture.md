@@ -1,39 +1,44 @@
 # Application architecture
 
 ## Overview
+GNM Navigator uses a feature-oriented Flutter architecture. UI screens are separated from local persistence and bundled content loading.
 
-GNM Navigator uses a feature-driven layered architecture. Flutter's recommended separation between UI and data layers is followed, with views kept free of persistence and domain rules.
-
-Presentation (Views) -> Application (ViewModels / commands) -> Domain (entities / policies) -> Data (repositories / local sources) -> SQLite and bundled JSON/Markdown content.
+Presentation -> Riverpod providers and feature commands -> repositories -> SQLite and bundled JSON.
 
 ## Feature structure
-
-lib/app, lib/core, lib/design, lib/shared, and lib/features/<feature> are the top-level boundaries. Each feature is divided into presentation, application, domain, and data where those layers are needed.
-
-The foundation commit establishes app composition, routing, design tokens, and feature presentation entry points. Database repositories and feature-level domain/application layers are introduced in subsequent milestones.
+- `lib/app`: application composition, providers and routing.
+- `lib/design`: Material 3 theme definitions.
+- `lib/data`: local SQLite database and bundled content repository.
+- `lib/shared`: reusable presentation components.
+- `lib/features/home`: home and appearance settings.
+- `lib/features/learning`: course catalogue, course details and lesson reading.
+- `lib/features/library`: glossary, global search and external evidence references.
+- `lib/features/practice`: exercises and knowledge checks.
+- `lib/features/progress`: learning statistics, saved items, notes and backup/restore.
 
 ## State and persistence
+Riverpod providers expose course content, library entries, reference sources, lesson completion, bookmarks, notes, quiz attempts and selected theme mode.
 
-Ordinary CRUD is used for settings, notes, bookmarks, course metadata, lesson progress, and test attempts. Test attempts are retained as history records, not as a general event log.
+SQLite stores learner-owned records:
+- lesson completion;
+- bookmarks;
+- notes and exercise responses;
+- quiz attempts.
 
-Drift/SQLite is the selected local persistence approach. Bundled course and reference content is versioned JSON/Markdown and is read-only at runtime. User-generated data is stored separately from bundled content.
+Bundled course, glossary and reference content is immutable JSON. User-generated data is stored separately from bundled content. Appearance mode is stored in shared preferences.
 
 ## Offline contract
-
-All core learning content is packaged with the app. Reading lessons, browsing the glossary, taking tests, saving notes, and updating progress must not require network access. External links to source publications may require connectivity, but bibliographic metadata remains available offline.
+All core learning content is packaged with the app. Reading lessons, browsing the glossary, taking tests, saving notes and updating progress do not require network access. External links to source publications require connectivity, but bibliographic metadata remains available offline.
 
 ## Data flow
-
-1. A view sends a user action to its ViewModel.
-2. The ViewModel invokes a repository interface.
-3. The repository validates and persists the change.
-4. The repository exposes updated domain data.
-5. The ViewModel maps it to immutable UI state.
+1. A view reads application state through Riverpod.
+2. A user action calls a local repository/database operation.
+3. SQLite commits the change.
+4. The affected provider is invalidated and reloads the updated data.
+5. The view renders the new state.
 
 ## Persistence and recovery
-
-Meaningful user changes must be committed transactionally before the UI presents them as saved. The app resumes from the latest persisted progress and settings. Database schema changes require versioned migrations and tests.
+Learner data is stored in the application documents directory. The progress screen exports a versioned JSON backup to the clipboard and restores it through a validated import flow. Restore replaces learner-owned records in a SQLite transaction. Invalid backup data is rejected and rolled back.
 
 ## Testing
-
-Unit tests cover domain policies and ViewModels. Database integration tests cover repositories, transactions, migrations, and backup/restore. Widget tests cover navigation, interaction, semantics, and key empty/error states. Normal CI must not depend on live external services.
+Unit tests validate bundled content shape and SQLite operations, including note editing/deletion and backup/restore. Widget tests cover app startup and primary navigation. CI runs formatting, static analysis and Flutter tests.
