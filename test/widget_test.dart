@@ -14,7 +14,7 @@ Widget _testApp() => ProviderScope(
 void main() {
   SharedPreferences.setMockInitialValues({});
   testWidgets('application starts on the GNM Navigator home screen', (tester) async {
-    await tester.pumpWidget(const _testApp());
+    await tester.pumpWidget(_testApp());
     await tester.pumpAndSettle();
     expect(find.text('GNM Navigator'), findsOneWidget);
     expect(find.text('Обучение без догадок'), findsOneWidget);
