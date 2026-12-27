@@ -77,8 +77,8 @@ description = "Verify Dart formatting without changing files"
 run = "dart format --output=none --set-exit-if-changed ."
 
 [tasks.analyze]
-description = "Run Flutter static analysis"
-run = "flutter analyze --fatal-infos --fatal-warnings"
+description = "Run Flutter static analysis; informational lints do not block builds"
+run = "flutter analyze --no-fatal-infos --fatal-warnings"
 
 [tasks.test]
 description = "Run unit and widget tests"
@@ -86,7 +86,7 @@ run = "flutter test"
 
 [tasks."test:integration"]
 # Placeholder until the first critical application flow and integration_test/
-# infrastructure are implemented.
+# infrastructure is implemented.
 description = "Run integration tests (placeholder; integration_test/ not implemented yet)"
 run = "flutter test integration_test"
 

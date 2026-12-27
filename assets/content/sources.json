@@ -1,0 +1,119 @@
+[
+  {
+    "id": "psy20_official_education",
+    "title": "Псидваноль Образование: каталог программ",
+    "organization": "Псидваноль Образование",
+    "category": "Официальное описание образовательных программ",
+    "description": "Публичный каталог программ и тематических направлений. Используется для навигации по открыто описанным темам, а не как независимое подтверждение эффективности метода.",
+    "url": "https://psy20.education/catalog",
+    "language": "Русский"
+  },
+  {
+    "id": "psy20_base_program",
+    "title": "База Псидваноль: публичная программа",
+    "organization": "Псидваноль",
+    "category": "Описание авторского подхода",
+    "description": "Публичное описание модулей и терминологии базовой программы PSY2.0. Термины следует рассматривать в контексте авторской модели.",
+    "url": "https://psy20.com/base_psy20",
+    "language": "Русский"
+  },
+  {
+    "id": "psy20_education_info",
+    "title": "Сведения об образовательной организации",
+    "organization": "Псидваноль Образование",
+    "category": "Правовая и образовательная информация",
+    "description": "Официальная информация об образовательных программах и границах предоставляемых услуг.",
+    "url": "https://psy20.education/documents",
+    "language": "Русский"
+  },
+  {
+    "id": "cochrane_handbook",
+    "title": "Cochrane Handbook for Systematic Reviews of Interventions",
+    "organization": "Cochrane",
+    "category": "Систематические обзоры",
+    "description": "Методические рекомендации по планированию, проведению и оценке систематических обзоров вмешательств.",
+    "url": "https://training.cochrane.org/handbook",
+    "language": "Английский"
+  },
+  {
+    "id": "consort",
+    "title": "CONSORT",
+    "organization": "CONSORT Group",
+    "category": "Клинические исследования",
+    "description": "Рекомендации по прозрачной отчётности о рандомизированных контролируемых исследованиях.",
+    "url": "https://www.consort-spirit.org/",
+    "language": "Английский"
+  },
+  {
+    "id": "prisma",
+    "title": "PRISMA 2020",
+    "organization": "PRISMA",
+    "category": "Систематические обзоры",
+    "description": "Рекомендации по отчётности о систематических обзорах и метаанализах.",
+    "url": "https://www.prisma-statement.org/",
+    "language": "Английский"
+  },
+  {
+    "id": "equator",
+    "title": "EQUATOR Network",
+    "organization": "EQUATOR Network",
+    "category": "Качество публикаций",
+    "description": "Каталог международных рекомендаций по качеству и прозрачности публикации медицинских исследований.",
+    "url": "https://www.equator-network.org/",
+    "language": "Английский"
+  },
+  {
+    "id": "nccih_science",
+    "title": "Know the Science",
+    "organization": "National Center for Complementary and Integrative Health",
+    "category": "Критическая оценка",
+    "description": "Материалы о том, как оценивать медицинские исследования, заявления об эффективности и источники информации.",
+    "url": "https://www.nccih.nih.gov/health/know-science",
+    "language": "Английский"
+  },
+  {
+    "id": "who_health_literacy",
+    "title": "Health literacy",
+    "organization": "World Health Organization",
+    "category": "Медицинская грамотность",
+    "description": "Материалы ВОЗ о медицинской грамотности и способности находить, понимать и использовать информацию о здоровье.",
+    "url": "https://www.who.int/health-topics/health-literacy",
+    "language": "Английский"
+  },
+  {
+    "id": "gnm_dkg_position",
+    "title": "Позиция Немецкого онкологического общества по ГНМ",
+    "organization": "Deutsche Krebsgesellschaft",
+    "category": "Научная позиция и безопасность",
+    "description": "Позиция профильного онкологического общества: базовая гипотеза ГНМ не имеет научного или эмпирического обоснования; отказ от надлежащего лечения создаёт опасность.",
+    "url": "https://www.krebsgesellschaft.de/media/positionen/alle-wissenschaftlichen-stellungnahmen/neue-germanische-medizin-2",
+    "language": "Немецкий"
+  },
+  {
+    "id": "gnm_br24_factcheck",
+    "title": "Faktenfuchs: Germanische Neue Medizin — eine gefährliche Idee",
+    "organization": "BR24",
+    "category": "История и фактчекинг",
+    "description": "История ГНМ, разбор основных утверждений, комментарии специалистов и риски отказа от доказательной помощи.",
+    "url": "https://www.br.de/nachrichten/deutschland-welt/faktenfuchs-germanische-neue-medizin-eine-gefaehrliche-idee,TwS45Fe",
+    "language": "Немецкий"
+  },
+  {
+    "id": "nci_stress_cancer",
+    "title": "Stress and Cancer",
+    "organization": "National Cancer Institute",
+    "category": "Психосоматика и онкология",
+    "description": "Обзор данных о стрессовой реакции, возможных связях со здоровьем и ограничениях доказательств причинной связи стресса с раком.",
+    "url": "https://www.cancer.gov/about-cancer/coping/feelings/stress-fact-sheet",
+    "language": "Английский"
+  },
+  {
+    "id": "stress_cancer_review_2025",
+    "title": "The relationship between psychological stress and cancer incidence: a systematic review and meta-analysis",
+    "organization": "PubMed",
+    "category": "Систематический обзор",
+    "description": "Систематический обзор и метаанализ: не обнаружено последовательных доказательств связи психологического стресса с частотой возникновения рака; определённость доказательств оценена как очень низкая.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41332309/",
+    "language": "Английский"
+  }
+]

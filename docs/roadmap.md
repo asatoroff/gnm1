@@ -1,72 +1,30 @@
 # Product roadmap
 
-> Template note: this document mirrors the milestone shape used in `.github/milestones.yml` (`M<track>.<step>`, described in `.github/PROJECT_MANAGEMENT.md`). Replace the placeholder milestones below with your project's actual delivery plan, and keep the two in sync as the roadmap evolves.
+Product: PSY2.0 Student — Android-first offline educational workspace for psychology learners.
 
-The roadmap should protect the product's core boundary stated in [vision](vision.md) — name it here in one sentence so every milestone can be checked against it. Omit dates until early discovery has validated scope, if that fits your delivery style; otherwise state target dates explicitly.
+## Delivered platform foundation
+- Flutter / Riverpod / go_router architecture and Material 3 themes.
+- Offline courses, lessons, glossary, sources, search and quizzes.
+- SQLite persistence for progress, bookmarks, notes and quiz attempts.
+- JSON backup and restore.
+- Home and Android display identity rebranded to PSY2.0 Student.
 
-## Version 1 — [name the initial release scope]
+## Student workspace
+- Structured practice case worksheet: facts, hypotheses, unknowns and neutral questions.
+- Offline roleplay scenario for basic counselling conversation practice.
+- Learning and reflection journal.
+- Self-assessment competency map.
+- Supervision preparation worksheet and feedback notes.
+- Rule-based offline study mentor with explicit limitations.
+- Learner-created records stored locally through the notes database.
 
-### M1.0 — [Discovery/prototype]
+## Next release work
+- Replace the legacy GNM course content with PSY2.0-oriented educational modules and terminology.
+- Add source provenance and editorial status to every model-specific claim.
+- Expand case library and roleplay branches after review by qualified educators.
+- Add optional hosted AI mentor only with explicit consent, privacy controls and a secure backend.
+- Add speech roleplay, accessibility review and real-device testing.
+- Verify CI and Android APK release build; configure production signing outside the repository.
 
-- [Milestone goals.]
-
-Exit criteria: [what must be true to consider this milestone done].
-
-### M1.1 — [Technical foundation]
-
-- Bootstrap the Flutter app for the target platforms with strict Dart analysis.
-- Establish design tokens, error handling, logging, repositories, and CI.
-- [Persistence setup, if decided.]
-- [External-adapter setup, if decided — see [external integration](api.md).]
-
-Exit criteria: both platforms launch; automated tests run in CI; [additional criteria].
-
-### M1.2 — [Next milestone]
-
-- [Scope.]
-
-Exit criteria: [criteria].
-
-### M1.3 — [Next milestone]
-
-- [Scope.]
-
-Exit criteria: [criteria].
-
-### M1.4 — Release readiness
-
-- Accessibility and high-contrast/reduced-motion review.
-- Performance, crash recovery, offline, and migration testing.
-- Privacy policy, data-deletion flow, and third-party service inventory.
-- Store assets and beta testing.
-
-### Version 1 feature priorities
-
-**Must:** [non-negotiable scope for a usable first release].
-
-**Should:** [valuable but deferrable without blocking release].
-
-**Could:** [nice-to-have, explicitly not planned for Version 1].
-
-## Version 2 — [name the next major direction]
-
-Describe the next major capability this product is expected to grow into (for example, multi-device sync, accounts, collaboration) at a level of detail appropriate to how validated the idea currently is. Do not commit implementation details this early — name the open questions instead.
-
-## Future ideas
-
-List validated-but-unscheduled ideas here. This section is intentionally unordered and non-committal; promote an item to a numbered milestone only once it has entered the planned delivery sequence, matching the policy in `.github/PROJECT_MANAGEMENT.md`.
-
-## Explicit non-goals
-
-List what this product deliberately will not do, at least for the foreseeable roadmap — this list is as valuable as the roadmap itself for keeping scope honest during triage.
-
-## First technical spikes
-
-If there is technical risk worth resolving before committing to the M1.1+ plan, name the spike and what it validates:
-
-### Spike: [name]
-
-1. ...
-2. ...
-
-This validates [the specific risk or unknown].
+## Product boundaries
+No diagnosis, treatment recommendations, symptom-to-conflict inference, medical decision support, or advice to stop/delay care. Do not imply that an author-specific model is scientifically validated merely because it appears in the curriculum. Do not copy closed course content or proprietary protocols.

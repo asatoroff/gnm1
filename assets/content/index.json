@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2.0.0",
+  "language": "ru",
+  "description": "Стартовая офлайн-библиотека GNM Navigator 2.0.",
+  "editorialPolicy": "gnm-critical-education-v1",
+  "courses": [
+    {
+      "id": "intro_gnm",
+      "title": "Введение в ГНМ",
+      "level": "Начальный",
+      "lessonCount": 4,
+      "status": "curated_educational"
+    },
+    {
+      "id": "critical_thinking",
+      "title": "Критическое мышление и проверка источников",
+      "level": "Средний",
+      "lessonCount": 5,
+      "status": "curated_educational"
+    },
+    {
+      "id": "critical_reading",
+      "title": "Практика критического чтения",
+      "level": "Практический",
+      "lessonCount": 4,
+      "status": "curated_educational"
+    }
+  ],
+  "assets": {
+    "courses": "assets/content/courses.json",
+    "library": "assets/content/library.json",
+    "sources": "assets/content/sources.json"
+  },
+  "contentRules": {
+    "separateConceptClaimsFromMedicalEvidence": true,
+    "medicalClaimsRequireSources": true,
+    "diagnosisAndTreatmentAdviceAllowed": false,
+    "treatmentReplacementAdviceAllowed": false,
+    "symptomToConflictInferenceAllowed": false,
+    "vulnerableGroupsRequireAdditionalReview": true
+  },
+  "reviewStatus": "Initial educational content is not a substitute for professional medical review. High-risk health claims require claim-level source verification before public release."
+}
