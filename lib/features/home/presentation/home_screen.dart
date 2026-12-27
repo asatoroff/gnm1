@@ -25,7 +25,7 @@ class HomeScreen extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Настройки',
-            onPressed: () => context.go('/progress'),
+            onPressed: () => context.push('/settings'),
             icon: const Icon(Icons.settings_outlined),
           ),
         ],
