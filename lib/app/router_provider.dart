@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gnm_navigator/features/home/presentation/home_screen.dart';
+import 'package:gnm_navigator/features/home/presentation/settings_screen.dart';
 import 'package:gnm_navigator/features/learning/presentation/course_catalog_screen.dart';
 import 'package:gnm_navigator/features/learning/presentation/course_screen.dart';
 import 'package:gnm_navigator/features/learning/presentation/lesson_screen.dart';
@@ -40,6 +41,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/search', builder: (context, state) => const SearchScreen()),
       GoRoute(path: '/saved', builder: (context, state) => const SavedItemsScreen()),
+      GoRoute(path: '/settings', builder: (context, state) => const SettingsScreen()),
       GoRoute(
         path: '/course/:courseId',
         builder: (context, state) => CourseScreen(courseId: state.pathParameters['courseId']!),
