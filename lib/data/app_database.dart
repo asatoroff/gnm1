@@ -87,6 +87,22 @@ class AppDatabase {
       .map((row) => Map<String, Object?>.from(row))
       .toList();
 
+  Future<void> updateNote(int id, String body) async {
+    _db.execute(
+      'UPDATE notes SET body = ?, updated_at = ? WHERE id = ?',
+      [body, DateTime.now().toIso8601String(), id],
+    );
+  }
+
+  Future<void> deleteNote(int id) async {
+    _db.execute('DELETE FROM notes WHERE id = ?', [id]);
+  }
+
+  List<Map<String, Object?>> bookmarkEntries() => _db
+      .select('SELECT content_id, created_at FROM bookmarks ORDER BY created_at DESC')
+      .map((row) => Map<String, Object?>.from(row))
+      .toList();
+
   Future<void> saveNote(String contentId, String body) async {
     _db.execute(
       'INSERT INTO notes (content_id, body, updated_at) VALUES (?, ?, ?)',
