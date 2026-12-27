@@ -2,8 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gnm_navigator/features/home/presentation/home_screen.dart';
 import 'package:gnm_navigator/features/learning/presentation/course_catalog_screen.dart';
+import 'package:gnm_navigator/features/learning/presentation/course_screen.dart';
+import 'package:gnm_navigator/features/learning/presentation/lesson_screen.dart';
 import 'package:gnm_navigator/features/library/presentation/library_screen.dart';
 import 'package:gnm_navigator/features/practice/presentation/practice_screen.dart';
+import 'package:gnm_navigator/features/practice/presentation/quiz_screen.dart';
 import 'package:gnm_navigator/features/progress/presentation/progress_screen.dart';
 import 'package:gnm_navigator/shared/presentation/app_shell.dart';
 
@@ -32,6 +35,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             GoRoute(path: '/progress', builder: (context, state) => const ProgressScreen()),
           ]),
         ],
+      ),
+      GoRoute(
+        path: '/course/:courseId',
+        builder: (context, state) => CourseScreen(courseId: state.pathParameters['courseId']!),
+      ),
+      GoRoute(
+        path: '/lesson/:lessonId',
+        builder: (context, state) => LessonScreen(lessonId: state.pathParameters['lessonId']!),
+      ),
+      GoRoute(
+        path: '/quiz/:lessonId',
+        builder: (context, state) => QuizScreen(lessonId: state.pathParameters['lessonId']!),
       ),
     ],
   );
