@@ -47,7 +47,10 @@ void main() {
 
   testWidgets('primary navigation opens the learning section', (tester) async {
     await _openApp(tester);
-    await _tapVisible(tester, find.byIcon(Icons.school_outlined));
+    // Tap the second destination by its stable position in the five-item phone bar.
+    await tester.tapAt(const Offset(117, 790));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Выбирайте учебный маршрут, проходите уроки и отслеживайте освоение материала.'), findsOneWidget);
