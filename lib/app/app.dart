@@ -4,7 +4,7 @@ import 'package:gnm_navigator/app/router_provider.dart';
 import 'package:gnm_navigator/app/providers.dart';
 import 'package:gnm_navigator/design/app_theme.dart';
 
-/// Root widget for GNM Navigator.
+/// Root widget for PSY2.0 Student.
 class GnmNavigatorApp extends ConsumerWidget {
   /// Creates the application root.
   const GnmNavigatorApp({super.key});
@@ -14,7 +14,7 @@ class GnmNavigatorApp extends ConsumerWidget {
     final router = ref.watch(appRouterProvider);
     final themeMode = ref.watch(themeModeProvider);
     return MaterialApp.router(
-      title: 'GNM Navigator',
+      title: 'PSY2.0 Student',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
