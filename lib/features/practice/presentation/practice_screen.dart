@@ -87,7 +87,7 @@ class _RoleplayState extends ConsumerState<_Roleplay> {
       Text(step < turns.length ? turns[step] : 'Сценарий завершён', style: Theme.of(context).textTheme.titleMedium),
       const SizedBox(height: 12),
       if (step < turns.length) ...[
-        TextField(controller: answer, minLines: 2, maxLines: 5, decoration: const InputDecoration(labelText: 'Ваш ответ клиенту', border: OutlineInputBorder())),
+        TextField(controller: answer, minLines: 2, maxLines: 5, onChanged: (_) { setState(() {}); }, decoration: const InputDecoration(labelText: 'Ваш ответ клиенту', border: OutlineInputBorder())),
         const SizedBox(height: 10),
         FilledButton(onPressed: answer.text.trim().isEmpty ? null : () { setState(() { replies.add(answer.text.trim()); answer.clear(); step++; }); }, child: const Text('Ответить')),
       ] else if (!review) FilledButton(onPressed: finish, child: const Text('Сохранить и разобрать'))
