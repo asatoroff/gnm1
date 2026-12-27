@@ -16,6 +16,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget build(BuildContext context) {
     final courses = ref.watch(coursesProvider);
     final library = ref.watch(libraryEntriesProvider);
+    final sources = ref.watch(sourcesProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Поиск по приложению')),
       body: ListView(
@@ -69,6 +70,25 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                         childrenPadding: const EdgeInsets.all(16),
                         children: [Text(entry.body), const SizedBox(height: 8), Text(entry.sourceNote)],
                       ),
+                    ),
+              ],
+            ),
+          ),
+          sources.when(
+            loading: () => const SizedBox.shrink(),
+            error: (error, stack) => Text('Ошибка поиска источников: $error'),
+            data: (items) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final source in items)
+                  if (_query.isNotEmpty &&
+                      ('${source.title} ${source.organization} ${source.category} ${source.description}'
+                          .toLowerCase().contains(_query)))
+                    ListTile(
+                      leading: const Icon(Icons.science_outlined),
+                      title: Text(source.title),
+                      subtitle: Text('Источник · ${source.organization}'),
+                      onTap: () => context.push('/sources'),
                     ),
               ],
             ),
