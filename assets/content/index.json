@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2.0.0",
+  "language": "ru",
+  "description": "Стартовый индекс учебной библиотеки GNM Navigator.",
+  "editorialPolicy": "gnm-critical-education-v1",
+  "courses": [
+    {
+      "id": "intro_gnm",
+      "title": "Введение в ГНМ",
+      "description": "История концепции, её терминология и критический анализ медицинских утверждений.",
+      "level": "beginner",
+      "status": "outline",
+      "modules": ["history_and_origin", "core_vocabulary", "claims_and_evidence", "medical_safety"]
+    }
+  ],
+  "contentRules": {
+    "separateConceptClaimsFromMedicalEvidence": true,
+    "medicalClaimsRequireSources": true,
+    "diagnosisAndTreatmentAdviceAllowed": false,
+    "treatmentReplacementAdviceAllowed": false
+  }
+}
