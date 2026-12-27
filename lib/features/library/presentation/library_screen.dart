@@ -60,7 +60,9 @@ class _LibraryCard extends ConsumerWidget {
   final LibraryEntry entry;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Card(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isSaved = (ref.watch(bookmarksProvider).valueOrNull ?? {}).contains(entry.id);
+    return Card(
     margin: const EdgeInsets.only(bottom: 10),
     child: ExpansionTile(
       title: Text(entry.title),
@@ -73,8 +75,8 @@ class _LibraryCard extends ConsumerWidget {
         Align(
           alignment: Alignment.centerRight,
           child: IconButton(
-            tooltip: 'Сохранить',
-            icon: const Icon(Icons.bookmark_add_outlined),
+            tooltip: isSaved ? 'Убрать из избранного' : 'Сохранить',
+            icon: Icon(isSaved ? Icons.bookmark_remove_outlined : Icons.bookmark_add_outlined),
             onPressed: () async {
               final db = await ref.read(appDatabaseProvider.future);
               await db.toggleBookmark(entry.id);
@@ -88,4 +90,5 @@ class _LibraryCard extends ConsumerWidget {
       ],
     ),
   );
+  }
 }
