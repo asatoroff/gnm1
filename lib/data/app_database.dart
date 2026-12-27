@@ -13,6 +13,18 @@ class AppDatabase {
   static Future<AppDatabase> open() async {
     final dir = await getApplicationDocumentsDirectory();
     final db = sqlite3.open(p.join(dir.path, 'gnm_navigator.db'));
+    _createSchema(db);
+    return AppDatabase._(db);
+  }
+
+  /// Creates an isolated in-memory database for automated tests.
+  static AppDatabase inMemory() {
+    final db = sqlite3.openInMemory();
+    _createSchema(db);
+    return AppDatabase._(db);
+  }
+
+  static void _createSchema(Database db) {
     db.execute('PRAGMA foreign_keys = ON');
     db.execute('''
       CREATE TABLE IF NOT EXISTS lesson_progress (
@@ -43,7 +55,6 @@ class AppDatabase {
         completed_at TEXT NOT NULL
       )
     ''');
-    return AppDatabase._(db);
   }
 
   Set<String> completedLessons() => _db
