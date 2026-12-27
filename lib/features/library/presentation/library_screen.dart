@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:gnm_navigator/app/providers.dart';
 import 'package:gnm_navigator/data/content_repository.dart';
 import 'package:gnm_navigator/shared/presentation/section_scaffold.dart';
@@ -24,6 +25,15 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         TextField(
           decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Поиск по библиотеке', border: OutlineInputBorder()),
           onChanged: (value) => setState(() => _query = value.trim().toLowerCase()),
+        ),
+        const SizedBox(height: 8),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: OutlinedButton.icon(
+            onPressed: () => context.push('/sources'),
+            icon: const Icon(Icons.science_outlined),
+            label: const Text('Научные источники и методики'),
+          ),
         ),
         const SizedBox(height: 16),
         entries.when(
