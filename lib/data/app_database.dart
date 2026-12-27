@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -103,6 +105,79 @@ class AppDatabase {
       .select('SELECT quiz_id, score, total, completed_at FROM quiz_attempts ORDER BY completed_at DESC')
       .map((row) => Map<String, Object?>.from(row))
       .toList();
+
+
+  /// Serializes learner-owned records for manual backup.
+  String exportJson() {
+    final payload = <String, Object?>{
+      'schemaVersion': 1,
+      'lessonProgress': _db.select('SELECT lesson_id, completed_at FROM lesson_progress')
+          .map((row) => {'lessonId': row['lesson_id'], 'completedAt': row['completed_at']}).toList(),
+      'bookmarks': _db.select('SELECT content_id, created_at FROM bookmarks')
+          .map((row) => {'contentId': row['content_id'], 'createdAt': row['created_at']}).toList(),
+      'notes': _db.select('SELECT content_id, body, updated_at FROM notes')
+          .map((row) => {'contentId': row['content_id'], 'body': row['body'], 'updatedAt': row['updated_at']}).toList(),
+      'quizAttempts': _db.select('SELECT quiz_id, score, total, completed_at FROM quiz_attempts')
+          .map((row) => {'quizId': row['quiz_id'], 'score': row['score'], 'total': row['total'], 'completedAt': row['completed_at']}).toList(),
+    };
+    return const JsonEncoder.withIndent('  ').convert(payload);
+  }
+
+  /// Replaces learner-owned records after validating a versioned backup.
+  Future<void> importJson(String source) async {
+    final decoded = jsonDecode(source);
+    if (decoded is! Map<String, dynamic> || decoded['schemaVersion'] != 1) {
+      throw const FormatException('Неподдерживаемый формат резервной копии.');
+    }
+    List<Map<String, dynamic>> records(String key) {
+      final value = decoded[key];
+      if (value is! List) throw FormatException('Некорректный раздел $key.');
+      return value.map((item) {
+        if (item is! Map) throw FormatException('Некорректная запись в $key.');
+        return Map<String, dynamic>.from(item);
+      }).toList();
+    }
+
+    final progress = records('lessonProgress');
+    final savedBookmarks = records('bookmarks');
+    final savedNotes = records('notes');
+    final attempts = records('quizAttempts');
+    _db.execute('BEGIN TRANSACTION');
+    try {
+      _db.execute('DELETE FROM lesson_progress');
+      _db.execute('DELETE FROM bookmarks');
+      _db.execute('DELETE FROM notes');
+      _db.execute('DELETE FROM quiz_attempts');
+      for (final item in progress) {
+        _db.execute(
+          'INSERT INTO lesson_progress (lesson_id, completed_at) VALUES (?, ?)',
+          [item['lessonId'] as String, item['completedAt'] as String],
+        );
+      }
+      for (final item in savedBookmarks) {
+        _db.execute(
+          'INSERT INTO bookmarks (content_id, created_at) VALUES (?, ?)',
+          [item['contentId'] as String, item['createdAt'] as String],
+        );
+      }
+      for (final item in savedNotes) {
+        _db.execute(
+          'INSERT INTO notes (content_id, body, updated_at) VALUES (?, ?, ?)',
+          [item['contentId'] as String, item['body'] as String, item['updatedAt'] as String],
+        );
+      }
+      for (final item in attempts) {
+        _db.execute(
+          'INSERT INTO quiz_attempts (quiz_id, score, total, completed_at) VALUES (?, ?, ?, ?)',
+          [item['quizId'] as String, item['score'] as int, item['total'] as int, item['completedAt'] as String],
+        );
+      }
+      _db.execute('COMMIT');
+    } catch (_) {
+      _db.execute('ROLLBACK');
+      rethrow;
+    }
+  }
 
   void close() => _db.dispose();
 }
