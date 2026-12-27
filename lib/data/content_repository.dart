@@ -104,6 +104,23 @@ class ContentRepository {
     }).toList();
   }
 
+  Future<List<ReferenceSource>> loadSources() async {
+    final raw = await rootBundle.loadString('assets/content/sources.json');
+    final json = jsonDecode(raw) as List<dynamic>;
+    return json.map((item) {
+      final map = item as Map<String, dynamic>;
+      return ReferenceSource(
+        id: map['id'] as String,
+        title: map['title'] as String,
+        organization: map['organization'] as String,
+        category: map['category'] as String,
+        description: map['description'] as String,
+        url: map['url'] as String,
+        language: map['language'] as String,
+      );
+    }).toList();
+  }
+
   Future<List<LibraryEntry>> loadLibrary() async {
     final raw = await rootBundle.loadString('assets/content/library.json');
     final json = jsonDecode(raw) as List<dynamic>;
@@ -118,4 +135,24 @@ class ContentRepository {
       );
     }).toList();
   }
+}
+
+class ReferenceSource {
+  const ReferenceSource({
+    required this.id,
+    required this.title,
+    required this.organization,
+    required this.category,
+    required this.description,
+    required this.url,
+    required this.language,
+  });
+
+  final String id;
+  final String title;
+  final String organization;
+  final String category;
+  final String description;
+  final String url;
+  final String language;
 }
