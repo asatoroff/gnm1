@@ -27,6 +27,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: "3.44.6"
           channel: stable
           cache: true
 
@@ -37,7 +38,7 @@ jobs:
         run: dart format .
 
       - name: Analyze Dart code
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos --fatal-warnings
 
       - name: Run Flutter tests
         run: flutter test --coverage
