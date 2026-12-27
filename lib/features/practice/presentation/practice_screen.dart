@@ -14,9 +14,9 @@ class PracticeScreen extends ConsumerWidget {
       icon: Icons.psychology_outlined,
       children: [
         const Card(child: Padding(padding: EdgeInsets.all(12), child: Text('Все упражнения учебные. Не вносите персональные данные реальных клиентов. Приложение не выполняет диагностику и не заменяет супервизию или медицинскую помощь.'))),
-        const TabBar(isScrollable: true, tabs: [Tab(text: 'Кейсы'), Tab(text: 'Симулятор'), Tab(text: 'Дневник'), Tab(text: 'Навыки'), Tab(text: 'Супервизия'), Tab(text: 'Наставник')]),
+        const TabBar(isScrollable: true, tabs: [Tab(text: 'Кейсы'), Tab(text: 'Симулятор'), Tab(text: 'Дневник'), Tab(text: 'Навыки'), Tab(text: 'Супервизия'), Tab(text: 'Памятки')]),
         SizedBox(height: 700, child: TabBarView(children: [
-          _CaseLab(ref: ref), _Roleplay(ref: ref), _Journal(ref: ref), _Skills(ref: ref), _Supervision(ref: ref), const _Mentor(),
+          _CaseLab(ref: ref), _Roleplay(ref: ref), _Journal(ref: ref), _Skills(ref: ref), _Supervision(ref: ref), const _StudyGuide(),
         ])),
       ],
     ),
@@ -162,10 +162,10 @@ class _SupervisionState extends ConsumerState<_Supervision> {
     FilledButton.icon(onPressed: save, icon: const Icon(Icons.save), label: const Text('Сохранить подготовку')),
   ]);
 }
-class _Mentor extends StatefulWidget { const _Mentor(); @override State<_Mentor> createState() => _MentorState(); }
-class _MentorState extends State<_Mentor> {
+class _StudyGuide extends StatefulWidget { const _StudyGuide(); @override State<_StudyGuide> createState() => _StudyGuideState(); }
+class _StudyGuideState extends State<_StudyGuide> {
   final question = TextEditingController();
-  String answer = 'Введите учебный вопрос. Помощник использует встроенные методические памятки и работает без подключения к AI.';
+  String answer = 'Выберите тему или введите ключевое слово. Ответы составлены заранее и доступны полностью офлайн.';
   @override void dispose() { question.dispose(); super.dispose(); }
   void ask() {
     final q = question.text.toLowerCase();
@@ -178,12 +178,12 @@ class _MentorState extends State<_Mentor> {
     });
   }
   @override Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(12), children: [
-    const _Intro('Учебный наставник', 'Офлайн-помощник с методическими подсказками. Это не подключённая языковая модель, не супервизор и не источник клинических рекомендаций.'),
+    const _Intro('Методические памятки', 'Справочник готовых учебных подсказок. Никаких AI-запросов, аккаунтов, API-ключей или сетевых зависимостей.'),
     TextField(controller: question, minLines: 2, maxLines: 4, decoration: const InputDecoration(labelText: 'Ваш вопрос', border: OutlineInputBorder())),
     const SizedBox(height: 10),
-    FilledButton.icon(onPressed: ask, icon: const Icon(Icons.lightbulb_outline), label: const Text('Получить подсказку')),
+    FilledButton.icon(onPressed: ask, icon: const Icon(Icons.lightbulb_outline), label: const Text('Найти памятку')),
     const SizedBox(height: 12),
     Card(child: Padding(padding: const EdgeInsets.all(16), child: Text(answer))),
-    const _Intro('Алгоритм мышления', 'Что я знаю? Что предполагаю? Какие есть альтернативы? Чего не хватает? Какой безопасный следующий шаг?'),
+    const _Intro('Универсальный алгоритм разбора', 'Что я знаю? Что предполагаю? Какие есть альтернативы? Чего не хватает? Какой безопасный следующий шаг?'),
   ]);
 }
