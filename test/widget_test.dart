@@ -52,9 +52,9 @@ void main() {
 
   testWidgets('evidence sources screen opens from home', (tester) async {
     await _openApp(tester);
-    final sourcesLink = find.text('Научные источники').last;
-    await tester.ensureVisible(sourcesLink);
-    await tester.pumpAndSettle();
+    final sourcesLink = find.text('Научные источники');
+    // ListView lazily builds off-screen children; scroll until this tile exists.
+    await tester.scrollUntilVisible(sourcesLink, 300);
     await tester.tap(sourcesLink);
     await tester.pumpAndSettle();
     expect(find.text('Научные источники'), findsOneWidget);
