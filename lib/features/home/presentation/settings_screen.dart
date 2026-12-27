@@ -72,9 +72,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('GNM Navigator 2.0', style: TextStyle(fontWeight: FontWeight.bold)),
+                  Text('PSY2.0 Student 2.1', style: TextStyle(fontWeight: FontWeight.bold)),
                   SizedBox(height: 8),
-                  Text('Офлайн-образовательное приложение для изучения истории и терминологии Германской новой медицины с критической оценкой медицинских утверждений.'),
+                  Text('Офлайн-платформа для обучения психологии: курсы, практика, дневник, самооценка навыков и подготовка к супервизии.'),
                   SizedBox(height: 12),
                   Text('Все заметки, избранное и прогресс хранятся локально на устройстве. Резервную копию можно создать в разделе «Мой прогресс».'),
                 ],
@@ -87,7 +87,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             child: const Padding(
               padding: EdgeInsets.all(16),
               child: Text(
-                'Медицинское предупреждение\n\n'
+                'Профессиональные границы\n\n'
                 'ГНМ не является научно подтверждённой системой диагностики или лечения. '
                 'Приложение не определяет причины симптомов, не назначает лечение и не заменяет медицинского специалиста.',
               ),
