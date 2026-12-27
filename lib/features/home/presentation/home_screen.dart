@@ -14,6 +14,11 @@ class HomeScreen extends StatelessWidget {
         title: const Text('GNM Navigator'),
         actions: [
           IconButton(
+            tooltip: 'Поиск',
+            onPressed: () => context.push('/search'),
+            icon: const Icon(Icons.search),
+          ),
+          IconButton(
             tooltip: 'Настройки',
             onPressed: () => context.go('/progress'),
             icon: const Icon(Icons.settings_outlined),
