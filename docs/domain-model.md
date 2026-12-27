@@ -1,59 +1,44 @@
 # Domain model
 
-> Template note: this document describes the *shape* a domain-model document should take, not a real domain. Replace each section with your project's actual concepts, vocabulary, and rules, and delete this note once it does.
-
 ## Scope
 
-State what this application models, and just as importantly what it deliberately does not model. A clear non-scope statement here prevents scope creep later — name the adjacent problem this project is not trying to solve.
+The app models educational content, learner progress, knowledge checks, personal notes, and the provenance/evidence status of claims. It does not model diseases, patient records, diagnoses, clinical recommendations, or causal links between symptoms and personal conflicts.
 
 ## Core vocabulary
 
-List the domain's key nouns and verbs with short, precise definitions — the terms every contributor and every screen should use consistently. Inconsistent vocabulary between code, UI copy, and documentation is a common source of bugs and confusing reviews.
+- Course: a structured learning path.
+- Module: an ordered group of lessons.
+- Lesson: a learning unit with content and objectives.
+- Claim: a specific statement that can be traced and assessed.
+- Evidence status: editorial assessment of the support for a claim.
+- Source: a traceable publication or primary document.
+- Test attempt: a learner's recorded completion of a knowledge check.
+- Progress: persisted completion state for learning content.
+- Bookmark: a saved reference to content.
+- Note: learner-authored text linked to content.
 
-```text
-Term        Definition
-----        ----------
-<Entity>    ...
-<Action>    ...
-<State>     ...
-```
+## Learning workflow
 
-## State / workflow model
+Course -> Module -> Lesson -> Read -> Review sources -> Answer knowledge check -> Mark complete.
 
-If the domain has a meaningful state machine or workflow (an order moving through statuses, a session progressing through phases, a document moving through review), describe it here: the states, the valid transitions between them, and which transitions are user-triggered versus automatic/derived.
+A lesson can be not started, in progress, or completed. Reopening a completed lesson does not erase its completion. Test attempts are retained as separate records.
 
-```text
-<state>
-├── <substate>
-└── <substate>
-```
+## Evidence status
 
-Describe what one user-triggered transition entails: does it only change one field, or does it deterministically cascade into other consequences (expiring something, resetting a counter, notifying someone)? Cascading consequences are usually worth modeling explicitly rather than leaving to ad hoc code at each call site.
+Evidence labels apply to individual claims, not automatically to an entire article:
+- established;
+- limited or mixed evidence;
+- not supported or contradicted by reliable evidence;
+- historical or conceptual description;
+- not yet assessed.
 
-## Configuration and presets
+These labels are editorial metadata, not clinical advice.
 
-If the domain supports meaningfully different starting configurations (templates, presets, plans, tiers), describe how a session/entity is configured at creation and which fields are fixed afterward versus adjustable later.
+## Representative flow
 
-## Extensible attributes
-
-If the domain has an open-ended set of tracked values (custom fields, counters, tags, flags) rather than a fixed schema, describe the common shape those values share (name, value, owner, constraints) and which ones are built in versus user-defined.
-
-## Reminders / scheduled notifications
-
-If the domain needs to prompt the user at the right moment (a due date, a recurring check-in, a threshold being crossed), describe the supported trigger types, how a reminder is created, and what happens when it fires — the app should surface it, not silently resolve it on the user's behalf unless that is an explicit, agreed behavior.
-
-## Time-bound or conditional state
-
-If some state is only valid for a limited time or condition (a temporary status, a promotional price, a hold), describe how expiration is detected: is it deterministic and checked at defined transition points, or does it require an explicit user action to resolve? Prefer deterministic expiration wherever the condition is actually knowable by the system.
-
-## History, recovery, and undo
-
-Describe what must survive an app restart or crash, what the user can undo, and how far back undo needs to reach. This has direct architectural consequences — see [architecture](architecture.md) and any ADR you write about your persistence/event strategy.
-
-## Representative end-to-end flow
-
-Walk through one complete, realistic user flow from start to finish, the way a new contributor would want to read it before touching related code:
-
-1. ...
-2. ...
-3. ...
+1. The learner opens a course.
+2. The app loads bundled content and local progress.
+3. The learner reads a lesson and reviews linked sources.
+4. The learner completes a knowledge check.
+5. The app stores the attempt and progress locally.
+6. The progress screen reflects the updated state.
