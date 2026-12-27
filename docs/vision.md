@@ -1,30 +1,25 @@
-# Product roadmap
+# Product vision
 
-Product: PSY2.0 Student — Android-first offline educational workspace for psychology learners.
+## Executive summary
+PSY2.0 Student is an Android-first offline educational workspace for psychology learners. It combines structured study, reference materials, knowledge checks, deliberate practice, reflective journaling, competency self-assessment and supervision preparation.
 
-## Delivered platform foundation
-- Flutter / Riverpod / go_router architecture and Material 3 themes.
-- Offline courses, lessons, glossary, sources, search and quizzes.
-- SQLite persistence for progress, bookmarks, notes and attempts.
-- JSON backup and restore.
-- Home and app identity rebranded to PSY2.0 Student.
+## Product positioning
+The application supports learning and professional development. Publicly available descriptions of PSY2.0 inform a dedicated learning track, while original educational explanations and general counselling skills form the broader curriculum. The app is not an official learning management system of the PSY2.0 education provider and does not reproduce closed course materials or proprietary protocols.
 
-## Student workspace
-- Structured practice case worksheet: facts, hypotheses, unknowns and neutral questions.
-- Offline roleplay scenario for basic counselling conversation practice.
-- Learning and reflection journal.
-- Self-assessment competency map.
-- Supervision preparation worksheet and feedback notes.
-- Rule-based offline study mentor with explicit limitations.
-- All learner-created records stored locally through the notes database.
+## Target users
+Russian-speaking adult learners studying psychology, counselling skills, psychophysiology and psychosomatic approaches.
 
-## Next release work
-- Replace the legacy GNM course content with PSY2.0-oriented educational modules and terminology.
-- Add source provenance and editorial status to every model-specific claim.
-- Expand case library and roleplay branches after review by qualified educators.
-- Add an optional hosted AI mentor only with explicit consent, privacy controls and a secure backend.
-- Add speech roleplay, accessibility review and real-device testing.
-- Verify CI and Android APK release build; configure production signing outside the repository.
+## Product principles
+- Offline-first: core courses, practice tools and learner records work without network access.
+- Practice with reflection: knowledge checks are paired with case analysis, roleplay and a learning journal.
+- Transparent provenance: distinguish established research, limited evidence, conceptual models and author-specific techniques.
+- Learner privacy: notes and case exercises are stored locally; avoid identifying client information.
+- Professional boundaries: no diagnosis, treatment recommendations or substitution for medical/psychiatric care.
+- Honest automation: offline mentor and roleplay tools must not be presented as generative AI or real supervision.
 
-## Product boundaries
-No diagnosis, treatment recommendations, symptom-to-conflict inference, medical decision support, or advice to stop/delay care. No claim that an author-specific model is scientifically validated merely because it appears in the curriculum. No copying of closed course content or proprietary protocols.
+## Success metrics
+- Learner can complete the core learning path offline.
+- Practice records and competency self-assessment persist across app restarts.
+- Students can prepare a structured question for supervision.
+- Every model-specific statement has clear provenance and evidence status.
+- No workflow encourages diagnosis from symptoms or emotional events.
