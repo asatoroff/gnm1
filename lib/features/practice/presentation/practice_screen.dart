@@ -36,9 +36,9 @@ class _Intro extends StatelessWidget {
   ]));
 }
 class _Editor extends StatelessWidget {
-  const _Editor(this.label, this.controller, {this.hint = ''});
-  final String label, hint; final TextEditingController controller;
-  @override Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(bottom: 10), child: TextField(controller: controller, minLines: 2, maxLines: 5, decoration: InputDecoration(labelText: label, hintText: hint, alignLabelWithHint: true, border: const OutlineInputBorder())));
+  const _Editor(this.label, this.controller);
+  final String label; final TextEditingController controller;
+  @override Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(bottom: 10), child: TextField(controller: controller, minLines: 2, maxLines: 5, decoration: InputDecoration(labelText: label, alignLabelWithHint: true, border: const OutlineInputBorder())));
 }
 class _CaseLab extends ConsumerStatefulWidget {
   const _CaseLab({required this.ref}); final WidgetRef ref;
@@ -123,7 +123,7 @@ class _SkillsState extends ConsumerState<_Skills> {
   final values = <String, double>{}; bool loaded = false;
   @override void initState() { super.initState(); load(); }
   Future<void> load() async {
-    final notes = await ref.read(appDatabaseProvider.future).notes();
+    final notes = (await ref.read(appDatabaseProvider.future)).notes();
     for (final n in notes) { final id = n['content_id'] as String; if (id.startsWith('skill:')) { values[id.substring(6)] = double.tryParse(n['body'] as String) ?? 1; } }
     if (mounted) setState(() { loaded = true; });
   }
