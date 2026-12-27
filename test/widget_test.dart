@@ -21,11 +21,11 @@ Future<void> _openApp(WidgetTester tester) async {
 void main() {
   SharedPreferences.setMockInitialValues({});
 
-  testWidgets('application starts on the GNM Navigator home screen', (tester) async {
+  testWidgets('application starts on the PSY2.0 Student home screen', (tester) async {
     await _openApp(tester);
-    expect(find.text('GNM Navigator'), findsOneWidget);
-    expect(find.text('Обучение без догадок'), findsOneWidget);
-    expect(find.text('Перейти к обучению'), findsOneWidget);
+    expect(find.text('PSY2.0 Student'), findsOneWidget);
+    expect(find.text('Учебная среда будущего психолога'), findsOneWidget);
+    expect(find.text('Открыть программу'), findsOneWidget);
   });
 
   testWidgets('primary navigation opens the learning section', (tester) async {
