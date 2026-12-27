@@ -1,38 +1,81 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gnm_navigator/app/providers.dart';
+import 'package:gnm_navigator/data/content_repository.dart';
 import 'package:gnm_navigator/shared/presentation/section_scaffold.dart';
 
-/// Knowledge library entry point.
-class LibraryScreen extends StatelessWidget {
-  /// Creates the library screen.
+class LibraryScreen extends ConsumerStatefulWidget {
   const LibraryScreen({super.key});
+  @override
+  ConsumerState<LibraryScreen> createState() => _LibraryScreenState();
+}
 
-  static const _sections = <({IconData icon, String title, String subtitle})>[
-    (icon: Icons.translate, title: 'Терминологический словарь', subtitle: 'Определения и контекст использования терминов'),
-    (icon: Icons.history_edu, title: 'История концепции', subtitle: 'Исторические сведения и первоисточники'),
-    (icon: Icons.biotech_outlined, title: 'Анатомия и физиология', subtitle: 'Современные медицинские справочные материалы'),
-    (icon: Icons.fact_check_outlined, title: 'Научная оценка утверждений', subtitle: 'Что подтверждено, не подтверждено или неизвестно'),
-    (icon: Icons.menu_book_outlined, title: 'Источники и публикации', subtitle: 'Библиография и ссылки на исследования'),
-  ];
+class _LibraryScreenState extends ConsumerState<LibraryScreen> {
+  String _query = '';
 
   @override
-  Widget build(BuildContext context) => SectionScaffold(
-    title: 'Библиотека',
-    description: 'Справочные материалы с указанием происхождения утверждений, даты проверки и источников.',
-    icon: Icons.menu_book_outlined,
-    children: [
-      for (final section in _sections)
-        Card(
-          margin: const EdgeInsets.only(bottom: 12),
-          child: ListTile(
-            leading: Icon(section.icon),
-            title: Text(section.title),
-            subtitle: Text(section.subtitle),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Раздел "' + section.title + '" наполняется.')),
-            ),
+  Widget build(BuildContext context) {
+    final entries = ref.watch(libraryEntriesProvider);
+    return SectionScaffold(
+      title: 'Библиотека',
+      description: 'Поиск по терминам и справочным материалам. Термины ГНМ описывают внутреннюю модель, а не установленные медицинские факты.',
+      icon: Icons.menu_book_outlined,
+      children: [
+        TextField(
+          decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Поиск по библиотеке', border: OutlineInputBorder()),
+          onChanged: (value) => setState(() => _query = value.trim().toLowerCase()),
+        ),
+        const SizedBox(height: 16),
+        entries.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, stack) => Text('Не удалось загрузить библиотеку: $error'),
+          data: (items) {
+            final filtered = items.where((item) =>
+              item.title.toLowerCase().contains(_query) ||
+              item.body.toLowerCase().contains(_query) ||
+              item.category.toLowerCase().contains(_query)).toList();
+            if (filtered.isEmpty) return const Padding(
+              padding: EdgeInsets.all(20), child: Text('Ничего не найдено. Измените поисковый запрос.'),
+            );
+            return Column(children: [for (final item in filtered) _LibraryCard(entry: item)]);
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _LibraryCard extends ConsumerWidget {
+  const _LibraryCard({required this.entry});
+  final LibraryEntry entry;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Card(
+    margin: const EdgeInsets.only(bottom: 10),
+    child: ExpansionTile(
+      title: Text(entry.title),
+      subtitle: Text(entry.category),
+      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      children: [
+        Align(alignment: Alignment.centerLeft, child: Text(entry.body)),
+        const SizedBox(height: 10),
+        Align(alignment: Alignment.centerLeft, child: Text(entry.sourceNote, style: Theme.of(context).textTheme.bodySmall)),
+        Align(
+          alignment: Alignment.centerRight,
+          child: IconButton(
+            tooltip: 'Сохранить',
+            icon: const Icon(Icons.bookmark_add_outlined),
+            onPressed: () async {
+              final db = await ref.read(appDatabaseProvider.future);
+              await db.toggleBookmark(entry.id);
+              ref.invalidate(bookmarksProvider);
+              if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Избранное обновлено')),
+              );
+            },
           ),
         ),
-    ],
+      ],
+    ),
   );
 }
